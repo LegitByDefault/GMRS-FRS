@@ -33,6 +33,15 @@ class ChannelPlanTest {
         assertFalse(ChannelPlan.canGmrsStationTransmit(channel, StationType.BASE))
     }
 
+    @Test fun gmrsMainChannelPowerIsStationSpecific() {
+        val downlink = ChannelPlan.gmrs.first { it.number == 15 }
+        val uplink = ChannelPlan.gmrs.first { it.number == 23 }
+        assertEquals(null, downlink.maximumGmrsPowerWatts)
+        assertEquals(null, uplink.maximumGmrsPowerWatts)
+        assertTrue(ChannelPlan.canGmrsStationTransmit(downlink, StationType.HANDHELD))
+        assertFalse(ChannelPlan.canGmrsStationTransmit(downlink, StationType.CONTROL))
+    }
+
     @Test fun frsPowerLimitsMatchChannelGroups() {
         assertEquals(2.0, ChannelPlan.maximumFrsErp(1)!!, 0.0)
         assertEquals(0.5, ChannelPlan.maximumFrsErp(8)!!, 0.0)
