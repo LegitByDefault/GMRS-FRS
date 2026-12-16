@@ -12,6 +12,7 @@ data class Channel(
     val frsChannelNumber: Int? = null,
     val gmrsTransmitStationTypes: Set<StationType>,
     val gmrsRepeaterPair: Boolean = false,
+    val repeaterTxMHz: Double? = null,
     val maximumGmrsPowerWatts: Double,
     val gmrsPowerUnit: String,
     val maximumFrsErpWatts: Double? = null
@@ -69,6 +70,7 @@ object ChannelPlan {
                     StationType.FIXED, StationType.REPEATER
                 ),
                 gmrsRepeaterPair = true,
+                repeaterTxMHz = pair,
                 maximumGmrsPowerWatts = 50.0,
                 gmrsPowerUnit = "transmitter output",
                 maximumFrsErpWatts = 2.0
