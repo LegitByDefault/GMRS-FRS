@@ -28,7 +28,7 @@ import androidx.compose.ui.unit.dp
 import com.gmrsfrs.reference.Channel
 import com.gmrsfrs.reference.ChannelPlan
 
-private enum class AppSection { HOME, GMRS, FRS, CPS }
+private enum class AppSection { HOME, RADIO, GMRS, FRS, CPS }
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -44,7 +44,7 @@ private fun GmrsFrsApp() {
         Scaffold(
             bottomBar = {
                 NavigationBar {
-                    listOf(AppSection.HOME, AppSection.GMRS, AppSection.FRS, AppSection.CPS).forEach { item ->
+                    listOf(AppSection.HOME, AppSection.RADIO, AppSection.GMRS, AppSection.FRS, AppSection.CPS).forEach { item ->
                         NavigationBarItem(
                             selected = section == item,
                             onClick = { section = item },
@@ -57,10 +57,12 @@ private fun GmrsFrsApp() {
         ) { padding ->
             Surface(modifier = Modifier.fillMaxSize().padding(padding)) {
                 when (section) {
+                    AppSection.RADIO -> com.gmrsfrs.radio.RadioSimulatorScreen()
                     AppSection.HOME -> HomeScreen(
                         onGmrs = { section = AppSection.GMRS },
                         onFrs = { section = AppSection.FRS },
-                        onCps = { section = AppSection.CPS }
+                        onCps = { section = AppSection.CPS },
+                        onRadio = { section = AppSection.RADIO }
                     )
                     AppSection.GMRS -> ChannelScreen("GMRS", ChannelPlan.gmrs)
                     AppSection.FRS -> ChannelScreen("FRS", ChannelPlan.frs)
@@ -72,13 +74,14 @@ private fun GmrsFrsApp() {
 }
 
 @Composable
-private fun HomeScreen(onGmrs: () -> Unit, onFrs: () -> Unit, onCps: () -> Unit) {
+private fun HomeScreen(onGmrs: () -> Unit, onFrs: () -> Unit, onCps: () -> Unit, onRadio: () -> Unit) {
     Column(
         modifier = Modifier.fillMaxSize().padding(24.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         Text("GMRS / FRS", style = MaterialTheme.typography.headlineLarge)
         Text("Radio communications reference, programming education, and simulation.")
+        Button(onClick = onRadio, modifier = Modifier.fillMaxWidth()) { Text("Radio simulator") }
         Button(onClick = onGmrs, modifier = Modifier.fillMaxWidth()) { Text("GMRS channel reference") }
         Button(onClick = onFrs, modifier = Modifier.fillMaxWidth()) { Text("FRS channel reference") }
         Button(onClick = onCps, modifier = Modifier.fillMaxWidth()) { Text("CPS workspace") }
