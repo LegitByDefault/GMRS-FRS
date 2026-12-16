@@ -115,6 +115,7 @@ private fun ChannelCard(channel: Channel, isFrs: Boolean) {
             }
             Text(
                 if (isFrs) "FRS maximum ERP: ${channel.maximumFrsErpWatts} W"
+                else if (channel.maximumGmrsPowerWatts == null) "GMRS main-channel limits are station-specific: 50 W mobile/repeater/base; 15 W fixed (§95.1767)"
                 else "GMRS category: ${channel.channelClass.name.replace('_', ' ')} · Max ${channel.maximumGmrsPowerWatts} W ${channel.gmrsPowerUnit}"
             )
             if (!isFrs) {
