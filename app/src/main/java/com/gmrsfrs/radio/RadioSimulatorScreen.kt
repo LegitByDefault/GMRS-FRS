@@ -131,11 +131,25 @@ fun RadioSimulatorScreen() {
                         Spacer(Modifier.height(8.dp))
                         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
                             RadioControl("SIDE 1", sideOne.label) {
-                                sideOne = SideKeyAction.entries[(sideOne.ordinal + 1) % SideKeyAction.entries.size]
+                                when (sideOne) {
+                                    SideKeyAction.MONITOR -> monitorEnabled = !monitorEnabled
+                                    SideKeyAction.SCAN -> { scanEnabled = !scanEnabled; activity = if (scanEnabled) RadioActivity.SCANNING else RadioActivity.IDLE }
+                                    SideKeyAction.HIGH_LOW -> highPower = !highPower
+                                    SideKeyAction.TONE -> menuOpen = true
+                                }
                             }
                             RadioControl("SIDE 2", sideTwo.label) {
-                                sideTwo = SideKeyAction.entries[(sideTwo.ordinal + 1) % SideKeyAction.entries.size]
+                                when (sideTwo) {
+                                    SideKeyAction.MONITOR -> monitorEnabled = !monitorEnabled
+                                    SideKeyAction.SCAN -> { scanEnabled = !scanEnabled; activity = if (scanEnabled) RadioActivity.SCANNING else RadioActivity.IDLE }
+                                    SideKeyAction.HIGH_LOW -> highPower = !highPower
+                                    SideKeyAction.TONE -> menuOpen = true
+                                }
                             }
+                        }
+                        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
+                            Button(onClick = { sideOne = SideKeyAction.entries[(sideOne.ordinal + 1) % SideKeyAction.entries.size] }) { Text("Assign S1") }
+                            Button(onClick = { sideTwo = SideKeyAction.entries[(sideTwo.ordinal + 1) % SideKeyAction.entries.size] }) { Text("Assign S2") }
                         }
                         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) {
                             Button(onClick = { repeaterMode = !repeaterMode }) {
