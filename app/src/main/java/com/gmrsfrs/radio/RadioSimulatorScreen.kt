@@ -93,9 +93,9 @@ fun RadioSimulatorScreen() {
                             Text(if (highPower && service == RadioService.GMRS) "HI" else "LO", color = Color(0xFF9BE7A9))
                         }
                         Spacer(Modifier.height(8.dp))
-                        Text("CH \${channel.number.toString().padStart(2, '0')}", color = Color(0xFFB6F4C0), style = MaterialTheme.typography.headlineLarge)
-                        Text("RX  \${"%.4f".format(channel.rxMHz)} MHz", color = Color(0xFFB6F4C0))
-                        Text("TX  \${"%.4f".format(txFrequency)} MHz", color = Color(0xFFB6F4C0))
+                        Text("CH ${channel.number.toString().padStart(2, '0')}", color = Color(0xFFB6F4C0), style = MaterialTheme.typography.headlineLarge)
+                        Text("RX  ${"%.4f".format(channel.rxMHz)} MHz", color = Color(0xFFB6F4C0))
+                        Text("TX  ${"%.4f".format(txFrequency)} MHz", color = Color(0xFFB6F4C0))
                         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                             Text(if (repeaterMode && service == RadioService.GMRS) "RPT" else "SIMPLEX", color = Color(0xFFB6F4C0))
                             Text(if (monitorEnabled) "MON" else "SQL", color = Color(0xFFB6F4C0))
@@ -103,7 +103,7 @@ fun RadioSimulatorScreen() {
                         }
                         if (menuOpen) {
                             Spacer(Modifier.height(8.dp))
-                            Text("MENU  •  \${if (service == RadioService.GMRS) "Repeater / Power / Tones / Scan" else "Codes / Scan / Call Tone"}", color = Color(0xFFFFE08A))
+                            Text("MENU  •  ${if (service == RadioService.GMRS) "Repeater / Power / Tones / Scan" else "Codes / Scan / Call Tone"}", color = Color(0xFFFFE08A))
                         }
                     }
                     Spacer(Modifier.height(12.dp))
