@@ -85,7 +85,7 @@ object ChannelPlan {
                     StationType.CONTROL, StationType.FIXED
                 ),
                 gmrsRepeaterPair = true,
-                maximumGmrsPowerWatts = 50.0,
+                maximumGmrsPowerWatts = null,
                 gmrsPowerUnit = "transmitter output"
             ))
         }
